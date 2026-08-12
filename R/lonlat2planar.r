@@ -41,9 +41,9 @@
     ) 
     # y = rgdal::project( as.matrix(x[,input_names, with=FALSE]), proj=crsX , inv=FALSE )
     gc()
-    # sf method is a bit too srtict with bounds TODO
+    # sf method is a bit too strict with bounds TODO
     # y = sf::sf_project( from=sf::st_crs("EPSG:4326"), to=proj4.params, pts=as.matrix(x[,input_names, with=FALSE]))
-    y = geom(y)
+    y = terra::geom(y)
     if (nrow(x) == 1)  y =  as.data.frame(y) 
     y = y[,c("x", "y")]
 
