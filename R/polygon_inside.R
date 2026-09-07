@@ -92,7 +92,7 @@
           return(NULL)
         }
       }
-      
+
       polys = list()
       poly_vn=c("lon", "lat")
       for (reg in region) {
