@@ -8,7 +8,7 @@ project.search = function(  h="project.help", ... ) {
     return("Pass keyword or a regular expression (?regex)")
   }
 
-  fn.code = file.path( work_root, "project.help.sourcecode.rdz" )
+  fn.code = file.path( work_root, "project.help.sourcecode.rds" )
   if ( !file.exists( fn.code) ) project.help( "refresh" )
   code = read_write_fast( fn.code )
 

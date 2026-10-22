@@ -2,8 +2,8 @@
 project.help = function( h="project.help", filepattern="\\.r$") {
   #// project.help( "aegis function name" ) - searches for help inside a function
 
-  fn.docs = file.path( work_root, "project.help.docs.rdz")
-  fn.code = file.path( work_root, "project.help.sourcecode.rdz" )
+  fn.docs = file.path( work_root, "project.help.docs.rds")
+  fn.code = file.path( work_root, "project.help.sourcecode.rds" )
 
   if (h=="refresh") {
     #// project.help( "refresh" ) - refresh list of functions available locally

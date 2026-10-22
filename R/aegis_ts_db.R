@@ -2,7 +2,7 @@
   aegis_ts_db = function( db="", ref.year=2008  ) {
 
     if (db %in% c("climate", "climate.redo" ) ) {
-      fn = file.path(  project.datadirectory("aegis"), "data", "climate.rdz")
+      fn = file.path(  project.datadirectory("aegis"), "data", "climate.rds")
       if (db=="climate") {
         return(read_write_fast(fn))
       }
@@ -309,7 +309,7 @@
     if (db %in% c("shrimp.timeseries", "shrimp.timeseries.redo") ) {
       # shrimp: directly contributed by Peter Koeller, but apparently available via VDC
       # data from Peter Koeller's aegis
-      fn = file.path( project.datadirectory("aegis"), "data", "shrimp.rdz" )
+      fn = file.path( project.datadirectory("aegis"), "data", "shrimp.rds" )
       if (db=="shrimp.timeseries") {
         return ( read_write_fast(fn) )
       }
@@ -331,7 +331,7 @@
 
     if (db %in% c("groundfish.timeseries", "groundfish.timeseries.redo" ) ) {
 
-      outfn = file.path( project.datadirectory("aegis"), "data", "groundfish.ts.rdz" )
+      outfn = file.path( project.datadirectory("aegis"), "data", "groundfish.ts.rds" )
       if ( db=="groundfish.timeseries" ) {
         return(read_write_fast(outfn))
       }
@@ -364,7 +364,7 @@
 
     if (db %in% c("species.area", "species.area.redo" )) {
 
-      outfn = file.path( project.datadirectory("aegis"), "data", "species.area.ts.rdz" )
+      outfn = file.path( project.datadirectory("aegis"), "data", "species.area.ts.rds" )
       if ( db=="species.area" ) {
         return(read_write_fast(outfn))
       }
@@ -391,7 +391,7 @@
 
     if (db %in% c("sizespectrum", "sizespectrum.redo" )) {
 
-      outfn = file.path( project.datadirectory("aegis"), "data", "sizespectrum.ts.rdz" )
+      outfn = file.path( project.datadirectory("aegis"), "data", "sizespectrum.ts.rds" )
       if ( db=="sizespectrum" ) {
         return(read_write_fast(outfn))
       }
@@ -418,7 +418,7 @@
 
     if (db %in% c("metabolism", "metabolism.redo" )) {
 
-      outfn = file.path( project.datadirectory("aegis"), "data", "metabolism.ts.rdz" )
+      outfn = file.path( project.datadirectory("aegis"), "data", "metabolism.ts.rds" )
       if ( db=="metabolism" ) {
         return(read_write_fast(outfn))
       }
@@ -445,7 +445,7 @@
 
     if (db %in% c("species.composition", "species.composition.redo" )) {
 
-      outfn = file.path( project.datadirectory("aegis"), "data", "species.composition.ts.rdz" )
+      outfn = file.path( project.datadirectory("aegis"), "data", "species.composition.ts.rds" )
       if ( db=="species.composition" ) {
         return(read_write_fast(outfn))
       }
@@ -473,7 +473,7 @@
 
     if (db %in% c("snowcrab.timeseries", "snowcrab.timeseries.redo" )) {
 
-      outfn = file.path( project.datadirectory("aegis"), "data", "snowcrab.ts.rdz" )
+      outfn = file.path( project.datadirectory("aegis"), "data", "snowcrab.ts.rds" )
       if ( db=="snowcrab.timeseries") {
         return(read_write_fast(outfn))
       }
@@ -592,7 +592,7 @@
 
     if (db %in% c("aegis.all", "aegis.all.glue") ) {
 
-      fn = file.path( project.datadirectory("aegis") , "data", "aegis.all.rdz" )
+      fn = file.path( project.datadirectory("aegis") , "data", "aegis.all.rds" )
       if (db=="aegis.all" ) {
         return(read_write_fast(fn))
       }

@@ -218,7 +218,7 @@
     if ( source %in% c("sable.meteorological", "sable.meteorological.refresh")) {
 
       ## http://www.climate.weatheroffice.ec.gc.ca/prods_servs/documentation_index_e.html
-      outfile = file.path( project.datadirectory("aegis"), "data", "osd", "sable.met.merged.rdz")  ## large file .. save a merged instance
+      outfile = file.path( project.datadirectory("aegis"), "data", "osd", "sable.met.merged.rds")  ## large file .. save a merged instance
       if ( source=="sable.meteorological") {
         data = read_write_fast( outfile)
         return(data)

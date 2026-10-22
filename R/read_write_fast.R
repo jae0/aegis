@@ -79,6 +79,7 @@ read_write_fast = function ( data=NULL, fn=NULL, file=NULL, compress="", filetyp
             o = try( readRDS(fn), silent=TRUE )  
         }
         if ( filetype %in% c("rdz") ) {
+            # deprecated: moved to qs2 and do not want to follow
             o = try( qs::qread(fn ), silent=TRUE)
         }
 
@@ -146,6 +147,7 @@ read_write_fast = function ( data=NULL, fn=NULL, file=NULL, compress="", filetyp
             if (!inherits(o, "try-error"))  return( o )
 
             # qs-zstd compressed files are called "*.rdz" in aegis
+            # deprecated: moved to qs2 and do not want to follow
             o = try( qs::qread(fn ), silent=TRUE)
             if (!inherits(o, "try-error")) return( o )
 
@@ -209,6 +211,7 @@ read_write_fast = function ( data=NULL, fn=NULL, file=NULL, compress="", filetyp
     }
 
     if (filetype %in% c("rdz") ) {
+        # deprecated: moved to qs2 and do not want to follow
         preset = NULL
         if ( compress == "" ) preset = "high"
         if ( compress == "qs-custom" ) preset = "custom" # if custom, additional params are expected to be sent ...

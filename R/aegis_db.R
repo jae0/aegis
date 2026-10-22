@@ -192,7 +192,7 @@
 
       if (DS %in% c("predictions")) {
         P = Pl = Pu = NULL
-        fn = file.path( projectdir, paste("stmv.prediction", ret,  year, "rdz", sep=".") )
+        fn = file.path( projectdir, paste("stmv.prediction", ret,  year, "rds", sep=".") )
         if (file.exists(fn) ) out = read_write_fast(fn)
         return (out)
       }
@@ -226,9 +226,9 @@
 
           projectdir_p1 = file.path(p$data_root, "modelled", p1$stmv_variables$Y, p1$spatial_domain )
           dir.create( projectdir_p1, recursive=T, showWarnings=F )
-          fn1_sg = file.path( projectdir_p1, paste("stmv.prediction.mean",  yr, "rdz", sep=".") )
-          fn2_sg = file.path( projectdir_p1, paste("stmv.prediction.lb",  yr, "rdz", sep=".") )
-          fn3_sg = file.path( projectdir_p1, paste("stmv.prediction.ub",  yr, "rdz", sep=".") )
+          fn1_sg = file.path( projectdir_p1, paste("stmv.prediction.mean",  yr, "rds", sep=".") )
+          fn2_sg = file.path( projectdir_p1, paste("stmv.prediction.lb",  yr, "rds", sep=".") )
+          fn3_sg = file.path( projectdir_p1, paste("stmv.prediction.ub",  yr, "rds", sep=".") )
 
           read_write_fast( data=P, fn=fn1_sg )
           read_write_fast( data=Pl, fn=fn2_sg )
@@ -250,7 +250,7 @@
       if (DS %in% c("stmv.stats")) {
         stats = NULL
         projectdir = file.path(p$data_root, "modelled", p$stmv_variables$Y, p$spatial_domain )
-        fn = file.path( projectdir, paste( "stmv.statistics", "rdz", sep=".") )
+        fn = file.path( projectdir, paste( "stmv.statistics", "rds", sep=".") )
         if (file.exists(fn) ) stats = read_write_fast(fn)
         return( stats )
       }
@@ -281,7 +281,7 @@
         colnames(stats) = Snames
         projectdir_p1 = file.path(p$data_root, "modelled", p1$stmv_variables$Y, p1$spatial_domain )
         dir.create( projectdir_p1, recursive=T, showWarnings=F )
-        fn1_sg = file.path( projectdir_p1, paste("stmv.statistics", "rdz", sep=".") )
+        fn1_sg = file.path( projectdir_p1, paste("stmv.statistics", "rds", sep=".") )
         read_write_fast( stats, file=fn1_sg )
         print (fn1_sg)
       }
@@ -301,7 +301,7 @@
         IC = NULL
         projectdir = file.path(p$data_root, "modelled", p$stmv_variables$Y, p$spatial_domain )
         dir.create(projectdir, recursive=T, showWarnings=F)
-        outfile =  file.path( projectdir, paste( "aegis", "complete", p$spatial_domain, "rdz", sep= ".") )
+        outfile =  file.path( projectdir, paste( "aegis", "complete", p$spatial_domain, "rds", sep= ".") )
         if ( file.exists( outfile ) ) IC = read_write_fast( outfile )
         Inames = names(IC)
         if (is.null(varnames)) varnames=Inames
@@ -376,7 +376,7 @@
 
         projectdir = file.path(p$data_root, "modelled", p1$stmv_variables$Y, p1$spatial_domain )
         dir.create( projectdir, recursive=T, showWarnings=F )
-        outfile =  file.path( projectdir, paste( "aegis", "complete", p1$spatial_domain, "rdz", sep= ".") )
+        outfile =  file.path( projectdir, paste( "aegis", "complete", p1$spatial_domain, "rds", sep= ".") )
         read_write_fast( IC, file=outfile )
         print( outfile )
 
@@ -393,7 +393,7 @@
         BL = list()
         for (vn in varnames ) {
           projectdir = file.path(p$data_root, "modelled", vn, p$spatial_domain )
-          outfile =  file.path( projectdir, paste( "aegis", "baseline", p$spatial_domain, "rdz", sep= ".") )
+          outfile =  file.path( projectdir, paste( "aegis", "baseline", p$spatial_domain, "rds", sep= ".") )
           TS = NULL
           TS =read_write_fast( outfile)
           BL[[vn]] = TS
@@ -418,7 +418,7 @@
 
         projectdir = file.path(p$data_root, "modelled", p1$stmv_variables$Y, p1$spatial_domain )
         dir.create( projectdir, recursive=T, showWarnings=F )
-        outfile =  file.path( projectdir, paste( "aegis", "baseline", p1$spatial_domain, "rdz", sep= ".") )
+        outfile =  file.path( projectdir, paste( "aegis", "baseline", p1$spatial_domain, "rds", sep= ".") )
         read_write_fast( TS, file=outfile )
         print( outfile )
       }

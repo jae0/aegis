@@ -6,7 +6,7 @@
     mpadir = project.datadirectory( "aegis", "data")
 
     if (DS %in% c( "polygons.redo", "polygons" ) ) {
-      fn = file.path( mpadir, "sab.polygons.rdz" )
+      fn = file.path( mpadir, "sab.polygons.rds" )
       if (DS == "polygons" ) {
         out = NULL
         if  (file.exists( fn)) out = read_write_fast(fn)

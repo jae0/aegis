@@ -30,7 +30,7 @@ aegis_db_extract = function( vars, spatial_domain, yrs=NULL, dyear=NULL, dyear_i
   }
 
   outputdirectory = getwd()
-  fn = file.path( outputdirectory, paste( "aegis_db_extract", spatial_domain, areal_units_resolution_km, returntype, "rdz", sep="." ) )
+  fn = file.path( outputdirectory, paste( "aegis_db_extract", spatial_domain, areal_units_resolution_km, returntype, "rds", sep="." ) )
   message ( "\n Temporary file being made in the current work directory:  ", fn, "\n")
 
   out = NULL

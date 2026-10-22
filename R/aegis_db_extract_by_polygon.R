@@ -2,7 +2,7 @@
 aegis_db_extract_by_polygon = function( sppoly, spatial_domain="SSE", covfields=NULL, force_matrix=TRUE, redo=FALSE, ... ) {
 
     outputdirectory = getwd()
-    fn = file.path( outputdirectory, paste( "aegis_db_extract_by_polygon", spatial_domain, "rdz", sep="." ) )
+    fn = file.path( outputdirectory, paste( "aegis_db_extract_by_polygon", spatial_domain, "rds", sep="." ) )
     message ( "\n Temporary file being made in the current work directory:  ", fn, "\n")
 
     out = NULL

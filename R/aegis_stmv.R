@@ -168,7 +168,7 @@ aegis_stmv = function( DS=NULL, p=NULL, year=NULL, ret="mean", varnames=NULL, co
 
   if (DS=="stmv_inputs") {
 
-    fn = file.path( project.datadirectory(p$data_root, "aegis_stmv" ), paste( "stmv_inputs", p$selection$type, "rdz", sep="." ) )
+    fn = file.path( project.datadirectory(p$data_root, "aegis_stmv" ), paste( "stmv_inputs", p$selection$type, "rds", sep="." ) )
     out = NULL
 
     if (!redo) {
@@ -295,7 +295,7 @@ aegis_stmv = function( DS=NULL, p=NULL, year=NULL, ret="mean", varnames=NULL, co
     projectdir = file.path(p$data_root, "modelled", p$stmv_variables$Y, p$spatial_domain )
 
     if (DS %in% c("predictions")) {
-      fn = file.path( projectdir, paste("stmv.prediction", ret,  year, "rdz", sep=".") )
+      fn = file.path( projectdir, paste("stmv.prediction", ret,  year, "rds", sep=".") )
       out = NULL 
       if (file.exists(fn) )  out = read_write_fast(fn)
       return (out)
@@ -333,9 +333,9 @@ aegis_stmv = function( DS=NULL, p=NULL, year=NULL, ret="mean", varnames=NULL, co
         Pu = spatial_warp( WW0[], L0, L1, p0, p1, "fast", L0i, L1i )
         projectdir_p1 = file.path(p$data_root, "modelled", p1$stmv_variables$Y, p1$spatial_domain )
         dir.create( projectdir_p1, recursive=T, showWarnings=F )
-        fn1_sg = file.path( projectdir_p1, paste("stmv.prediction.mean",  year, "rdz", sep=".") )
-        fn2_sg = file.path( projectdir_p1, paste("stmv.prediction.lb",  year, "rdz", sep=".") )
-        fn3_sg = file.path( projectdir_p1, paste("stmv.prediction.ub",  year, "rdz", sep=".") )
+        fn1_sg = file.path( projectdir_p1, paste("stmv.prediction.mean",  year, "rds", sep=".") )
+        fn2_sg = file.path( projectdir_p1, paste("stmv.prediction.lb",  year, "rds", sep=".") )
+        fn3_sg = file.path( projectdir_p1, paste("stmv.prediction.ub",  year, "rds", sep=".") )
         read_write_fast( P, file=fn1_sg )
         read_write_fast( Pl, file=fn2_sg )
         read_write_fast( Pu, file=fn3_sg )
@@ -359,7 +359,7 @@ aegis_stmv = function( DS=NULL, p=NULL, year=NULL, ret="mean", varnames=NULL, co
     if (DS %in% c("stmv.stats")) {
       stats = NULL
       projectdir = file.path(p$data_root, "modelled", p$stmv_variables$Y, p$spatial_domain )
-      fn = file.path( projectdir, paste( "stmv.statistics", "rdz", sep=".") )
+      fn = file.path( projectdir, paste( "stmv.statistics", "rds", sep=".") )
       if (file.exists(fn) ) stat = read_write_fast(fn)
       return( stats )
     }
@@ -391,7 +391,7 @@ aegis_stmv = function( DS=NULL, p=NULL, year=NULL, ret="mean", varnames=NULL, co
       colnames(stats) = Snames
       projectdir_p1 = file.path(p$data_root, "modelled", p$stmv_variables$Y, p1$spatial_domain )
       dir.create( projectdir_p1, recursive=T, showWarnings=F )
-      fn1_sg = file.path( projectdir_p1, paste("stmv.statistics", "rdz", sep=".") )
+      fn1_sg = file.path( projectdir_p1, paste("stmv.statistics", "rds", sep=".") )
       read_write_fast( stats, file=fn1_sg )
       print (fn1_sg)
     }
@@ -410,7 +410,7 @@ aegis_stmv = function( DS=NULL, p=NULL, year=NULL, ret="mean", varnames=NULL, co
       IC = NULL
       projectdir = file.path(p$data_root, "modelled", p$stmv_variables$Y, p$spatial_domain )
       dir.create(projectdir, recursive=T, showWarnings=F)
-      outfile =  file.path( projectdir, paste( p$project_name, "complete", p$spatial_domain, "rdz", sep= ".") )
+      outfile =  file.path( projectdir, paste( p$project_name, "complete", p$spatial_domain, "rds", sep= ".") )
       if ( file.exists( outfile ) ) IC = read_write_fast( outfile )
       Inames = names(IC)
       if (is.null(varnames)) varnames=Inames
@@ -446,7 +446,7 @@ aegis_stmv = function( DS=NULL, p=NULL, year=NULL, ret="mean", varnames=NULL, co
       PS = PSlb = PSub = NULL
       projectdir = file.path(p$data_root, "modelled", p1$stmv_variables$Y, p1$spatial_domain )
       dir.create( projectdir, recursive=T, showWarnings=F )
-      outfile =  file.path( projectdir, paste( p$project_name, "complete", p1$spatial_domain, "rdz", sep= ".") )
+      outfile =  file.path( projectdir, paste( p$project_name, "complete", p1$spatial_domain, "rds", sep= ".") )
       read_write_fast( IC, file=outfile )
       print( outfile )
     }
@@ -461,7 +461,7 @@ aegis_stmv = function( DS=NULL, p=NULL, year=NULL, ret="mean", varnames=NULL, co
       BL = list()
       for (bvn in varnames ) {
         projectdir = file.path(p$data_root, "modelled", bvn, p$spatial_domain )
-        outfile =  file.path( projectdir, paste( p$project_name, "baseline", ret, p$spatial_domain, "rdz", sep= ".") )
+        outfile =  file.path( projectdir, paste( p$project_name, "baseline", ret, p$spatial_domain, "rds", sep= ".") )
         TS = NULL
         TS = read_write_fast( outfile)
         BL[[bvn]] = TS
@@ -482,19 +482,19 @@ aegis_stmv = function( DS=NULL, p=NULL, year=NULL, ret="mean", varnames=NULL, co
         for (i in 1:p$ny ) {
           TS[,i] = stmv_db( p=p1, DS="stmv.prediction", yr=p$yrs[i], ret="mean")
         }
-        outfile =  file.path( projectdir, paste( p$project_name, "baseline", "mean", p1$spatial_domain, "rdz", sep= ".") )
+        outfile =  file.path( projectdir, paste( p$project_name, "baseline", "mean", p1$spatial_domain, "rds", sep= ".") )
         read_write_fast( TS, file=outfile )
         TS = TS[] * NA
         for (i in 1:p$ny ) {
           TS[,i] = stmv_db( p=p1, DS="stmv.prediction", yr=p$yrs[i], ret="lb")
         }
-        outfile =  file.path( projectdir, paste( p$project_name, "baseline", "lb", p1$spatial_domain, "rdz", sep= ".") )
+        outfile =  file.path( projectdir, paste( p$project_name, "baseline", "lb", p1$spatial_domain, "rds", sep= ".") )
         read_write_fast( TS, file=outfile )
         TS = TS[] * NA
         for (i in 1:p$ny ) {
           TS[,i] = stmv_db( p=p1, DS="stmv.prediction", yr=p$yrs[i], ret="ub")
         }
-        outfile =  file.path( projectdir, paste( p$project_name, "baseline", "ub", p1$spatial_domain, "rdz", sep= ".") )
+        outfile =  file.path( projectdir, paste( p$project_name, "baseline", "ub", p1$spatial_domain, "rds", sep= ".") )
         read_write_fast( TS, file=outfile )
       }
     return( "Complete" )

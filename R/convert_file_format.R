@@ -1,4 +1,4 @@
-convert_file_format = function( convert_from=NULL, convert_to="rdz", directory=NULL, fn=NULL, 
+convert_file_format = function( convert_from=NULL, convert_to="rds", directory=NULL, fn=NULL, 
     delete_original=FALSE, recursive=FALSE, ask=TRUE, dry_run=TRUE, skip_if_already_exists=TRUE ) {
 
     if (!is.null(fn)) {
@@ -91,28 +91,28 @@ convert_file_format = function( convert_from=NULL, convert_to="rdz", directory=N
         }
 
 
-        return()
+        return(directory)
     }
 
-    return()
+    return("Done")
 
 
     if (0) {
         
         # test
 
-        fn2 = "~/tmp/iris_data.rdz"  # rdz is qs::qsave() with zstd compression
+        fn2 = "~/tmp/iris_data2.rds"  # rds is qs::qsave() with zstd compression
         read_write_fast( fn=fn, data =iris )
         o = read_write_fast( fn=fn )
         str(o)
 
-        convert_file_format( directory="~/tmp", convert_from="rdz", convert_to="rdata", delete_original=FALSE, recursive=FALSE )
+        convert_file_format( directory="~/tmp", convert_from="rds", convert_to="rdata", delete_original=FALSE, recursive=FALSE )
         fn2 = filenames(fn, extension="rdata")
         o2 = read_write_fast( fn=fn2[["fullname_new"]] )
 
         all( o == o2 )
 
-        convert_file_format( directory="~/tmp", convert_from="rdz", convert_to="rds", delete_original=FALSE, recursive=FALSE )
+        convert_file_format( directory="~/tmp", convert_from="rds", convert_to="rds", delete_original=FALSE, recursive=FALSE )
         fn3 = filenames(fn, extension="rds")
         o3 = read_write_fast( fn=fn3[["fullname_new"]] )
 
@@ -120,11 +120,16 @@ convert_file_format = function( convert_from=NULL, convert_to="rdz", directory=N
 
         list.files("~/tmp/")
 
-        convert_file_format(fn="/home/bio.data/aegis/groundfish/data/local/gsstratum.rdz", convert_from="rdata" ) # test
-        convert_file_format(fn="/home/bio.data/aegis/groundfish/data/local/gsstratum.rdz", convert_from="rdata", delete_original=FALSE, skip_if_already_exists=FALSE, dry_run=FALSE, ask=FALSE) # do it
+        convert_file_format(fn="/home/bio.data/aegis/groundfish/data/local/gsstratum.rds", convert_from="rdata" ) # test
+        convert_file_format(fn="/home/bio.data/aegis/groundfish/data/local/gsstratum.rds", convert_from="rdata", delete_original=FALSE, skip_if_already_exists=FALSE, dry_run=FALSE, ask=FALSE) # do it
 
         convert_file_format(directory="/home/bio.data/bio.snowcrab", convert_from="rdata", delete_original=TRUE, recursive=TRUE, ask=FALSE, dry_run=FALSE, skip_if_already_exists=TRUE)
         convert_file_format(directory="/home/bio.data/aegis/survey/modelled", convert_from="rdata", delete_original=TRUE, recursive=TRUE, ask=FALSE, dry_run=FALSE, skip_if_already_exists=FALSE)
+
+        convert_file_format( directory="~/tmp", convert_from="rdz", convert_to="rds", delete_original=TRUE, recursive=TRUE )
+
+        convert_file_format(directory="~/tmp", convert_from="rdz", convert_to="rds", delete_original=TRUE, recursive=TRUE, ask=FALSE, dry_run=FALSE, skip_if_already_exists=TRUE)
+
 
     }
 
