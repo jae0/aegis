@@ -7,6 +7,7 @@
       corners=NULL, rez=c(1,1), spatial_domain="SSE", display=FALSE, save=TRUE,
       pt.cex=0.5, pt.pch=16, pt.col='black',
       colorkey=NULL, fill=T, scalebar=NULL, landfillcolour="lightgrey", plotlines=NULL,
+      isobs_sp=NULL, coast_sp=NULL, lines_planar=NULL,
       ... ) {
 
     # map using levelplot ... no GMT dependency
@@ -87,42 +88,57 @@
         }
         if (depthcontours) {
 
-          isobs = isobath_db( spatial_domain=pp$spatial_domain, depths=c( 100, 200, 300, 400, 500 ) )
-          st_crs(isobs) = st_crs( projection_proj4string("lonlat_wgs84")  )
+          if (is.null(isobs_sp)) {
+            isobs = isobath_db( spatial_domain=pp$spatial_domain, depths=c( 100, 200, 300, 400, 500 ) )
+            st_crs(isobs) = st_crs( projection_proj4string("lonlat_wgs84")  )
 
-          isobs = st_transform( isobs, crs=st_crs(projection_map_proj4string) )
-          isobs = as( isobs, "Spatial")
-          
+            isobs = st_transform( isobs, crs=st_crs(projection_map_proj4string) )
+            isobs = as( isobs, "Spatial")
+          } else {
+            isobs = isobs_sp
+          }
+
           nn = row.names(isobs)
 
-          depths1 = intersect( as.character( c(100, 300, 500, 700 ) ), nn )  
+          depths1 = intersect( as.character( c(100, 300, 500, 700 ) ), nn )
           depths2 = intersect( as.character( c(200, 400, 600 ) ), nn)
 
           if (length(depths1) > 0 ) {
             for ( i in depths1 ) {
-              spl = as( isobs[i,], "SpatialLines") 
+              spl = as( isobs[i,], "SpatialLines")
               sp.lines( spl, col = rgb(0.2,0.2,0.2,0.5), lwd=0.5, cex=0.5 )
             }
           }
 
           if (length(depths2) > 0 ) {
             for ( i in depths2 ) {
-              spl = as( isobs[i,], "SpatialLines") 
+              spl = as( isobs[i,], "SpatialLines")
               sp.lines( spl, col = rgb(0.3,0.3,0.3,0.5), lwd=0.5, cex=0.5 )
             }
           }
         }
 
         if ( !is.null(plotlines) ) {
-          lines.to.plot = aegis.polygons::area_lines.db( DS=plotlines )
-          for ( pln in 1:length(lines.to.plot )) {
-            ltp = lonlat2planar( lines.to.plot[[pln]], proj.type=projection_map_proj4string )
-            panel.lines( ltp$plon, ltp$plat, col="black", lwd=1, lty=2 )
+          if (is.null(lines_planar)) {
+            lines.to.plot = aegis.polygons::area_lines.db( DS=plotlines )
+            for ( pln in 1:length(lines.to.plot )) {
+              ltp = lonlat2planar( lines.to.plot[[pln]], proj.type=projection_map_proj4string )
+              panel.lines( ltp$plon, ltp$plat, col="black", lwd=1, lty=2 )
+            }
+          } else {
+            for ( pln in seq_along(lines_planar) ) {
+              ltp = lines_planar[[pln]]
+              panel.lines( ltp$plon, ltp$plat, col="black", lwd=1, lty=2 )
+            }
           }
         }
 
         #coastline
-        coast = as( aegis.coastline::coastline_db( p=p, DS="eastcoast_gadm", project_to=st_crs(projection_map_proj4string) ) , "Spatial")
+        if (is.null(coast_sp)) {
+          coast = as( aegis.coastline::coastline_db( p=p, DS="eastcoast_gadm", project_to=st_crs(projection_map_proj4string) ) , "Spatial")
+        } else {
+          coast = coast_sp
+        }
 
         sp.polygons( coast, col="black", cex=1, fill=landfillcolour)
 
